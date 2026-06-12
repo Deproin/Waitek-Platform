@@ -1,0 +1,20 @@
+# Root gitignore
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Environment variables
+.env
+.env.*
+secrets.json
+
+# Local databases
+*.db
+*.sqlite3
+
+# OS generated files
+.vscode/
+.idea/
+*.swp
+*.bak

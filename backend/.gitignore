@@ -1,0 +1,13 @@
+# Python Gitignore
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+waitek.db
+.python-version
