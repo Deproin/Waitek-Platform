@@ -1,0 +1,40 @@
+name: Flutter Build APK
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          # You can specify a version here if needed
+
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: mobile/waitek_app
+
+      - name: Build APK
+        run: flutter build apk --release
+        working-directory: mobile/waitek_app
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: Waitek-Release-APK
+          path: mobile/waitek_app/build/app/outputs/flutter-apk/app-release.apk
